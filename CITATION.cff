@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+type: software
+title: "engthink: computational thinking for engineers in Python. Representation, scaling, dynamic programming, search, reduction, information and emergence"
+version: 1.0.0
+date-released: "2026-11-29"
+authors:
+  - family-names: Wang
+    given-names: Yanwei
+    orcid: "https://orcid.org/0000-0002-8488-9833"
+    email: yanwei.wang@nu.edu.kz
+    affiliation: "Department of Chemical and Materials Engineering, School of Engineering, Nazarbayev University, Astana, Kazakhstan"
+repository-code: "https://github.com/ktwyw/engthink"
+url: "https://ktwyw.github.io/engthink/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - computational thinking
+  - algorithms
+  - floating-point arithmetic
+  - dimensional analysis
+  - dynamic programming
+  - graph search
+  - exact cover
+  - information theory
+  - percolation
+  - metamorphic testing
+  - education
+abstract: >-
+  An open book of executed Jupyter notebooks, with a small NumPy package, on
+  computational thinking for engineers: floating-point representation, compensated
+  summation and running moments; dimensional analysis with exact null spaces and
+  Taylor's analysis of the Trinity explosion; loop invariants and state machines;
+  measured complexity, prefix sums, monotonic queues and cell lists; divide and
+  conquer, binary search on the answer, Barnes-Hut trees and the FFT; dynamic
+  programming, stochastic storage control, greedy algorithms and A* search; exact
+  cover, critical paths and network flows; entropy, fault diagnosis and streaming
+  sketches; percolation, traffic and flocking models, simulated annealing and
+  metamorphic testing. Every method is written out in NumPy and checked against an
+  exact result or a brute-force oracle. Data that stand for measurements are
+  synthetic and assumed parameters are labelled as assumed.

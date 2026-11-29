@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engthink"
+version = "1.0.0"
+description = "Floating-point representation, dimensional analysis, measured complexity, divide and conquer, dynamic programming, search, exact cover, information, streaming sketches, percolation and metamorphic testing: a small NumPy package, companion to the engthink book of executed notebooks."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yanwei Wang", email = "yanwei.wang@nu.edu.kz" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+keywords = ["computational thinking", "algorithms", "dimensional analysis", "dynamic programming", "graph search", "exact cover", "information theory", "percolation", "metamorphic testing", "education"]
+
+[project.urls]
+Homepage = "https://ktwyw.github.io/engthink/"
+Repository = "https://github.com/ktwyw/engthink"
+
+[project.optional-dependencies]
+book = ["matplotlib>=3.7", "jupyterlab", "nbformat>=5.9", "nbclient>=0.9", "ipykernel", "pillow"]
+test = ["pytest", "matplotlib>=3.7"]
+
+[tool.setuptools]
+packages = ["engthink"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

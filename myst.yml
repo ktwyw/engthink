@@ -1,0 +1,80 @@
+# Jupyter Book 2 (mystmd) configuration
+version: 1
+project:
+  title: "Computational thinking for engineers in Python: representation, scaling, dynamic programming, search, reduction, information and emergence"
+  description: Floating-point representation, dimensional analysis, loop invariants, measured complexity, divide and conquer, FFT and Barnes-Hut trees, dynamic programming, greedy algorithms, A* search, exact cover, critical paths, information theory, streaming sketches, percolation, traffic and flocking models, simulated annealing and metamorphic testing, in executed notebooks with every method written out in NumPy and checked.
+  keywords: [computational thinking, algorithms, numerical computing, dynamic programming, graph search, information theory, percolation, metamorphic testing, engineering education]
+  authors:
+    - name: Yanwei Wang
+      orcid: 0000-0002-8488-9833
+      affiliations:
+        - School of Engineering, Nazarbayev University
+  github: https://github.com/ktwyw/engthink
+  license:
+    content: CC-BY-4.0
+    code: MIT
+  exclude:
+    - README.md
+    - DATA_LICENSE.md
+    - CHANGELOG.md
+    - CONTRIBUTING.md
+    - _build/**
+  toc:
+    - file: docs/intro.md
+    - file: docs/playbook.md
+    - title: "Part I. Representation, precision and dimensional invariants"
+      children:
+        - file: notebooks/part1_representation/00_ieee754_floating_point_cancellation_compensated_invariants.ipynb
+        - file: notebooks/part1_representation/01_buckingham_pi_dimensional_reduction_taylor_trinity.ipynb
+        - file: notebooks/part1_representation/02_state_machines_loop_invariants_conservation_contracts.ipynb
+    - title: "Part II. Scaling, divide and conquer, spatial and frequency hierarchies"
+      children:
+        - file: notebooks/part2_complexity_space/03_asymptotic_scaling_prefix_integrals_monotonic_deques_cell_lists.ipynb
+        - file: notebooks/part2_complexity_space/04_recursive_decomposition_parametric_search_mergesort_inversions.ipynb
+        - file: notebooks/part2_complexity_space/05_spatial_frequency_hierarchies_barnes_hut_quadtrees_fft.ipynb
+    - title: "Part III. Dynamic programming, greedy choices and informed search"
+      children:
+        - file: notebooks/part3_optimality_search/06_overlapping_subproblems_memoization_alignment_seam_carving.ipynb
+        - file: notebooks/part3_optimality_search/07_sequential_decisions_uncertainty_stochastic_bellman_storage.ipynb
+        - file: notebooks/part3_optimality_search/08_greedy_exchange_proofs_belady_optimal_caching_anomalies.ipynb
+        - file: notebooks/part3_optimality_search/09_informed_exploration_bfs_dijkstra_admissible_astar_terrain.ipynb
+    - title: "Part IV. Problem reduction, information and data streams"
+      children:
+        - file: notebooks/part4_reduction_information/10_problem_reduction_knuth_algorithm_x_exact_cover_synthesis.ipynb
+        - file: notebooks/part4_reduction_information/11_dependency_dags_critical_path_slack_network_bottlenecks.ipynb
+        - file: notebooks/part4_reduction_information/12_thinking_in_bits_shannon_entropy_kl_optimal_fault_diagnosis.ipynb
+        - file: notebooks/part4_reduction_information/13_sublinear_memory_streams_reservoir_bloom_count_min_sketches.ipynb
+    - title: "Part V. Emergence, randomness and verification"
+      children:
+        - file: notebooks/part5_emergence_verification/14_critical_thresholds_phase_transitions_2d_percolation_clusters.ipynb
+        - file: notebooks/part5_emergence_verification/15_micro_rules_macro_emergence_phantom_traffic_vicsek_flocking.ipynb
+        - file: notebooks/part5_emergence_verification/16_rugged_landscapes_simulated_annealing_lhs_metamorphic_oracles.ipynb
+        - file: notebooks/part5_emergence_verification/17_capstone_autonomous_disaster_relief_percolation_astar_sa_audit.ipynb
+    - title: "Worked solutions"
+      children:
+        - file: solutions/part1_representation/00_solutions.ipynb
+        - file: solutions/part1_representation/01_solutions.ipynb
+        - file: solutions/part1_representation/02_solutions.ipynb
+        - file: solutions/part2_complexity_space/03_solutions.ipynb
+        - file: solutions/part2_complexity_space/04_solutions.ipynb
+        - file: solutions/part2_complexity_space/05_solutions.ipynb
+        - file: solutions/part3_optimality_search/06_solutions.ipynb
+        - file: solutions/part3_optimality_search/07_solutions.ipynb
+        - file: solutions/part3_optimality_search/08_solutions.ipynb
+        - file: solutions/part3_optimality_search/09_solutions.ipynb
+        - file: solutions/part4_reduction_information/10_solutions.ipynb
+        - file: solutions/part4_reduction_information/11_solutions.ipynb
+        - file: solutions/part4_reduction_information/12_solutions.ipynb
+        - file: solutions/part4_reduction_information/13_solutions.ipynb
+        - file: solutions/part5_emergence_verification/14_solutions.ipynb
+        - file: solutions/part5_emergence_verification/15_solutions.ipynb
+        - file: solutions/part5_emergence_verification/16_solutions.ipynb
+        - file: solutions/part5_emergence_verification/17_solutions.ipynb
+    - file: docs/syllabus.md
+    - file: docs/notation.md
+    - file: docs/validation.md
+    - file: docs/references.md
+site:
+  template: book-theme
+  options:
+    logo_text: "Computational thinking"
