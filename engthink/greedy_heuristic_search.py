@@ -172,7 +172,10 @@ def grid_shortest_path_search(
             cr, cc = int(parent_r[cr, cc]), int(parent_c[cr, cc])
         path.append((sr, sc))
         path.reverse()
-        cost_sum = sum(float(grid[r, c]) for r, c in path[1:])
+        cost_sum = sum(
+            math.hypot(r - pr, c - pc) * float(grid[r, c])
+            for (pr, pc), (r, c) in zip(path[:-1], path[1:])
+        )
         return {
             "found": True,
             "path": path,

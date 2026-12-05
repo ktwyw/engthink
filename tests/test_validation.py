@@ -160,6 +160,30 @@ class EngthinkValidationTest(unittest.TestCase):
             self.assertEqual(len(sol_files), 18)
         self.assertTrue(math.isfinite(float(records[0][4])))
 
+    def test_18_edge_case_guards(self) -> None:
+        # 1. BFS diagonal total_cost must include sqrt(2) step length and match Dijkstra on flat grid:
+        g_flat = np.ones((4, 4), dtype=float)
+        bfs_d = greedy_heuristic_search.grid_shortest_path_search(g_flat, (0, 0), (3, 3), method="bfs", allow_diagonal=True)
+        dijk_d = greedy_heuristic_search.grid_shortest_path_search(g_flat, (0, 0), (3, 3), method="dijkstra", allow_diagonal=True)
+        self.assertAlmostEqual(bfs_d["total_cost"], 3.0 * math.sqrt(2.0), places=12)
+        self.assertAlmostEqual(bfs_d["total_cost"], dijk_d["total_cost"], places=12)
+
+        # 2. Barnes-Hut quadtree must preserve mass and Newton's 3rd law even for coincident particles:
+        pts_coinc = np.array([[0.0, 0.0], [0.0, 0.0], [5.0, 0.0]])
+        bh_coinc = divide_spatial.barnes_hut_quadtree_2d(pts_coinc, np.array([1.0, 1.0, 1.0]), theta=0.0, eps_soft=0.1)
+        self.assertLess(bh_coinc["forces"][2, 0], -0.07)
+        np.testing.assert_allclose(np.sum(bh_coinc["forces"], axis=0), [0.0, 0.0], atol=1e-14)
+
+        # 3. fit_empirical_complexity rejects duplicate or non-increasing sizes:
+        with self.assertRaises(ValueError):
+            invariants_complexity.fit_empirical_complexity(np.array([10.0, 10.0, 20.0]), np.array([1.0, 2.0, 4.0]))
+
+        # 4. simulated_annealing_tsp always captures all 6 snapshots even on small N=4:
+        circ4 = constants_benchmarks.make_circle_tour_benchmark(4, radius=5.0, seed=1)
+        for sd in range(10):
+            sa = emergence_verification.simulated_annealing_tsp(circ4["coords"], n_steps=30, seed=sd)
+            self.assertEqual(len(sa["snapshots"]), 6)
+
 
 if __name__ == "__main__":
     unittest.main()
