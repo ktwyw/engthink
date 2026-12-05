@@ -191,8 +191,8 @@ def barnes_hut_quadtree_2d(
         if node.children is None:
             old_idx = node.idx
             node.idx = -1
-            node.children = [None, None, None, None]
             if node.depth < 40:
+                node.children = [None, None, None, None]
                 q_old = _quadrant(node, float(pts[old_idx, 0]), float(pts[old_idx, 1]))
                 node.children[q_old] = _make_child(node, q_old)
                 _insert(node.children[q_old], old_idx)  # type: ignore[arg-type]

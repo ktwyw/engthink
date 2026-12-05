@@ -203,25 +203,22 @@ def simulated_annealing_tsp(
     for step in range(n_steps):
         i = int(rng.integers(0, n - 1))
         j = int(rng.integers(i + 1, n))
-        if i == 0 and j == n - 1:
-            hist[step] = best_len
-            temp *= alpha
-            continue
-        a, b = tour[i - 1], tour[i]
-        c, d = tour[j], tour[(j + 1) % n]
-        old_edges = math.hypot(pts[a, 0] - pts[b, 0], pts[a, 1] - pts[b, 1]) + math.hypot(
-            pts[c, 0] - pts[d, 0], pts[c, 1] - pts[d, 1]
-        )
-        new_edges = math.hypot(pts[a, 0] - pts[c, 0], pts[a, 1] - pts[c, 1]) + math.hypot(
-            pts[b, 0] - pts[d, 0], pts[b, 1] - pts[d, 1]
-        )
-        delta = new_edges - old_edges
-        if delta <= 0.0 or rng.random() < math.exp(-delta / temp):
-            tour[i : j + 1] = tour[i : j + 1][::-1]
-            cur_len += delta
-            if cur_len < best_len - 1e-12:
-                best_len = cur_len
-                best_tour = tour.copy()
+        if not (i == 0 and j == n - 1):
+            a, b = tour[i - 1], tour[i]
+            c, d = tour[j], tour[(j + 1) % n]
+            old_edges = math.hypot(pts[a, 0] - pts[b, 0], pts[a, 1] - pts[b, 1]) + math.hypot(
+                pts[c, 0] - pts[d, 0], pts[c, 1] - pts[d, 1]
+            )
+            new_edges = math.hypot(pts[a, 0] - pts[c, 0], pts[a, 1] - pts[c, 1]) + math.hypot(
+                pts[b, 0] - pts[d, 0], pts[b, 1] - pts[d, 1]
+            )
+            delta = new_edges - old_edges
+            if delta <= 0.0 or rng.random() < math.exp(-delta / temp):
+                tour[i : j + 1] = tour[i : j + 1][::-1]
+                cur_len += delta
+                if cur_len < best_len - 1e-12:
+                    best_len = cur_len
+                    best_tour = tour.copy()
         hist[step] = best_len
         if step in snap_steps and step > 0:
             snapshots.append((step, best_len, best_tour.copy()))

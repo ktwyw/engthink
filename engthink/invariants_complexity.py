@@ -12,8 +12,14 @@ def fit_empirical_complexity(sizes: np.ndarray, counts_or_times: np.ndarray) -> 
     """Fit asymptotic power law C(N) ~ a * N^p via log-log regression and doubling ratios."""
     n_arr = np.asarray(sizes, dtype=float).ravel()
     c_arr = np.asarray(counts_or_times, dtype=float).ravel()
-    if n_arr.size != c_arr.size or n_arr.size < 2 or np.any(n_arr <= 0.0) or np.any(c_arr <= 0.0):
-        raise ValueError("Require >= 2 strictly positive sizes and counts_or_times of equal length.")
+    if (
+        n_arr.size != c_arr.size
+        or n_arr.size < 2
+        or np.any(n_arr <= 0.0)
+        or np.any(c_arr <= 0.0)
+        or np.any(np.diff(n_arr) <= 0.0)
+    ):
+        raise ValueError("Require >= 2 strictly increasing positive sizes and positive counts_or_times of equal length.")
 
     lx = np.log2(n_arr)
     ly = np.log2(c_arr)
